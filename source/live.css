@@ -1,0 +1,482 @@
+#checkpoint {
+  color: var(--dim);
+  position: relative;
+}
+#checkpoint[data-level='warn']::after,
+#checkpoint[data-level='saving']::after {
+  content: '';
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  right: 3px;
+  top: 3px;
+  box-shadow: 0 0 0 1.5px var(--bg);
+  background: var(--full);
+}
+#checkpoint[data-level='saving']::after {
+  background: var(--accent);
+}
+#restoreAlert {
+  display: flex;
+  min-width: 0;
+  padding: 4px 8px;
+  margin: 0 var(--gutter) 5px;
+  border-radius: 6px;
+  font-size: var(--detail-size);
+  align-self: stretch;
+  justify-content: space-between;
+  text-align: left;
+  color: var(--full);
+  background: color-mix(in srgb, var(--full) 6%, transparent);
+}
+#restoreMessage {
+  overflow-wrap: anywhere;
+  max-height: 3lh;
+  overflow: auto;
+}
+#restoreAlert svg {
+  width: 14px;
+  height: 14px;
+}
+#historyError #retryHistory {
+  color: var(--accent);
+  font-weight: 510;
+  padding-inline: 6px;
+}
+body[data-history='yes'] :is(#checkpoint, #restoreAlert) {
+  display: none;
+}
+#menu[data-control='recovery'] {
+  width: min(298px, calc(100% - 18px));
+  padding: 7px;
+}
+.restoreSummary,
+.checkpointMeter {
+  display: grid;
+  gap: 4px;
+  padding: 6px 8px;
+}
+.restoreSummary strong {
+  font-weight: 560;
+}
+.restoreSummary span,
+.meterTitle {
+  font-size: var(--detail-size);
+  color: var(--dim);
+}
+.restoreSummary .caution {
+  color: var(--full);
+}
+.meterTitle {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-variant-numeric: tabular-nums;
+}
+.checkpointMeter progress {
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  display: block;
+  border: 0;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.checkpointMeter progress::-webkit-progress-bar {
+  background: var(--line);
+}
+.checkpointMeter progress::-webkit-progress-value {
+  background: var(--accent);
+  border-radius: 4px;
+}
+.checkpointMeter progress[data-level='high']::-webkit-progress-value {
+  background: var(--full);
+}
+.checkpointMeter progress[data-level='critical']::-webkit-progress-value {
+  background: var(--err);
+}
+#pageForward {
+  text-align: center;
+  flex: none;
+  margin-bottom: 10px;
+}
+#returnLatest {
+  display: flex;
+  margin-inline: auto;
+  color: var(--accent);
+  font-size: var(--detail-size);
+}
+#returnLatest svg {
+  width: 14px;
+  height: 14px;
+}
+#pageForward button {
+  padding: 3px 6px;
+  font-size: var(--detail-size);
+  color: var(--dim);
+}
+#liveTools {
+  flex: none;
+  min-width: 0;
+  padding: 0 0 8px;
+  overflow-wrap: anywhere;
+}
+.liveCmd {
+  color: var(--dim);
+  font-size: var(--detail-size);
+  margin: 4px 0;
+}
+.liveCmdHead,
+.planArchive > summary {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  gap: 6px;
+  cursor: pointer;
+  border-radius: 5px;
+  min-height: 24px;
+  max-width: 100%;
+  list-style: none;
+}
+.liveCmdHead::-webkit-details-marker,
+.planArchive summary::-webkit-details-marker {
+  display: none;
+}
+.liveCmdHead svg,
+.planArchive svg {
+  height: 1.18em;
+  width: 1.18em;
+  flex: none;
+}
+.liveCmdHead .foldArrow,
+.planArchive .foldArrow {
+  height: 1em;
+  width: 1em;
+}
+:is(.liveCmd, .planArchive)[open] > summary .foldArrow {
+  transform: rotate(90deg);
+}
+:is(.liveCmd, .planArchive)[open] > summary,
+:is(.liveCmd, .planArchive) > summary:hover {
+  color: var(--fg);
+}
+.liveCmd:not(.finished) .glyph-terminal {
+  color: var(--accent);
+}
+.liveCmd.problem .logTime {
+  color: var(--err);
+}
+.logTime,
+.planCount {
+  color: var(--dim);
+  font-size: var(--caption-size);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.logBox {
+  margin-block: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+  overflow: hidden;
+  color: var(--fg);
+}
+.cmdLine {
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+  background: var(--wash);
+  padding: 6px 7px 6px 10px;
+  border-bottom: 1px solid var(--line);
+}
+.logBox pre {
+  margin: 0;
+  padding: 0;
+  font: 400 var(--chat-code-font-size)/1.55 var(--mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  overflow: auto;
+  overscroll-behavior: contain;
+  tab-size: 4;
+  scrollbar-width: thin;
+  font-variant-ligatures: none;
+  user-select: text;
+}
+.cmdLine .cmdText {
+  min-width: 0;
+  flex: 1;
+  max-height: min(7lh, 16vh);
+  padding-block: 3px;
+}
+.logBox .consoleLog {
+  max-height: min(16lh, 29vh);
+  min-height: 3.2lh;
+  margin: 0;
+  padding: 9px 11px;
+  overflow-anchor: none;
+}
+.logBox .consoleLog:empty::before {
+  content: '等待命令输出…';
+  color: var(--dim);
+}
+.liveCmd.larger .consoleLog {
+  min-height: min(38vh, 320px);
+  max-height: 58vh;
+}
+.logClip {
+  color: var(--dim);
+  font-size: var(--caption-size);
+  padding: 5px 10px 0;
+}
+.logActions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px 6px;
+  border-top: 1px solid var(--line);
+}
+.logBox button {
+  min-width: 24px;
+  min-height: 24px;
+  color: var(--dim);
+  font-size: var(--caption-size);
+}
+.logBox button svg {
+  width: 14px;
+  height: 14px;
+}
+.logBox .logStop {
+  color: var(--err);
+}
+.logBox .logFollow {
+  margin-right: auto;
+  padding-inline: 5px;
+  white-space: nowrap;
+}
+.logBox .logFollow[aria-pressed='false'] {
+  color: var(--accent);
+}
+.logBox :focus-visible {
+  outline-offset: -2px;
+}
+#planDock {
+  margin: 0 3px 3px;
+  color: var(--fg);
+  border-block: 1px solid var(--line);
+  font-size: var(--detail-size);
+}
+.planHeader {
+  display: flex;
+  gap: 3px;
+  align-items: center;
+  padding: 4px;
+}
+.planToggle {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  gap: 8px;
+  padding: 4px 6px;
+}
+.planToggle .glyph-listCheck {
+  width: 17px;
+  height: 17px;
+  align-self: flex-start;
+  margin-top: 1px;
+}
+.planToggle .glyph-down {
+  width: 12px;
+  height: 12px;
+  flex: none;
+}
+.planToggle[aria-expanded='true'] .glyph-down {
+  transform: rotate(180deg);
+}
+.planCaption {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  align-items: baseline;
+  gap: 9px;
+}
+.planTitle {
+  white-space: nowrap;
+  font-weight: 550;
+}
+.planNow {
+  color: var(--dim);
+}
+.planEdit {
+  color: var(--dim);
+}
+.planEdit svg {
+  width: 15px;
+  height: 15px;
+}
+.planDetails,
+.planArchiveBody {
+  padding: 0 11px 9px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  max-height: min(28vh, 260px);
+}
+.planDetails:focus-visible {
+  outline-offset: -2px;
+}
+.planArchive {
+  min-width: 0;
+  color: var(--dim);
+  font-size: var(--detail-size);
+}
+.planArchiveBody {
+  padding: 7px 0 3px 18px;
+  max-height: 44vh;
+}
+.planReason {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 1px 0 7px;
+  color: var(--dim);
+}
+.planList {
+  list-style: none;
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+}
+.planList li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: var(--dim);
+  min-width: 0;
+}
+.stepWords {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  min-width: 0;
+  line-height: 1.5;
+}
+.stepState {
+  flex: none;
+  width: 13px;
+  height: 13px;
+  margin-top: calc(0.75em - 6px);
+  border: 1.5px solid color-mix(in srgb, var(--dim) 65%, transparent);
+  border-radius: 50%;
+  display: grid;
+  place-content: center;
+}
+.planList [data-status='completed'] .stepState {
+  background: var(--fg);
+  border-color: var(--fg);
+  color: var(--bg);
+}
+.stepState svg {
+  width: 11px;
+  height: 11px;
+  stroke-width: 3;
+}
+.planList [data-status='inProgress'] {
+  color: var(--fg);
+  font-weight: 510;
+}
+.planList [data-status='inProgress'] .stepState {
+  border-color: var(--accent);
+}
+.planList [data-status='inProgress'] .stepState::after {
+  content: '';
+  background: var(--accent);
+  border-radius: 50%;
+  width: 5px;
+  height: 5px;
+}
+#steerMode {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 5px;
+  color: var(--accent);
+  font-size: var(--detail-size);
+}
+#cancelSteer {
+  margin-left: auto;
+  min-height: 22px;
+}
+#cancelSteer svg {
+  height: 13px;
+  width: 13px;
+}
+@media (max-width: 460px) {
+  .planCaption {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 1px;
+  }
+  .planNow {
+    max-width: 100%;
+  }
+}
+@media (max-width: 315px) {
+  header {
+    padding-inline: 4px;
+    gap: 0;
+  }
+  header button {
+    min-width: 24px;
+  }
+  .planToggle {
+    padding-inline: 3px;
+    gap: 5px;
+  }
+  .planHeader {
+    padding-inline: 0;
+  }
+  #thread > [data-icon] {
+    display: none;
+  }
+}
+@media (max-width: 248px) {
+  #model {
+    max-width: calc(100% - 36px);
+  }
+  #thread {
+    padding-inline: 0;
+  }
+  .planToggle .glyph-listCheck {
+    display: none;
+  }
+}
+@media (max-height: 480px) {
+  .planDetails {
+    max-height: 19vh;
+  }
+  .planNow {
+    display: none;
+  }
+  .planHeader {
+    padding-block: 1px;
+  }
+  #restoreMessage {
+    max-height: 2lh;
+  }
+}
+@media (forced-colors: active) {
+  .stepState,
+  .logBox,
+  #planDock {
+    border-color: CanvasText;
+  }
+  .planList [data-status='inProgress'] .stepWords {
+    text-decoration: underline;
+  }
+}
+
+.planToggle[aria-expanded='true'] .planNow {
+  display: none;
+}

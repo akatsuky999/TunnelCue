@@ -1,0 +1,54 @@
+TunnelCodex Executor
+Copyright 2026 TunnelCodex contributors
+
+The binary release embeds unmodified Linux x86_64 and aarch64 musl builds of
+OpenAI codex-exec-server 0.179.0-alpha.5.1.
+Source and upstream release: https://github.com/openai/codex/releases/tag/rust-v0.179.0-alpha.5.1
+See LICENSE-Codex and LICENSE-NOTICE for the upstream terms and attribution.
+
+Bundled bwrap executables from the same Codex release include Bubblewrap
+0.11.2, Copyright (C) 2016 Alexander Larsson and contributors, licensed
+under LGPL-2.0-or-later. See third_party/vendor/bubblewrap/COPYING and
+third_party/BUILDING.md for source and build information.
+
+On 2026-12-31 TunnelCodex removed comments from the included Linux helper
+source, headers and build scripts. The packaged executables are unmodified.
+Original source notices for third_party/vendor/bubblewrap follow.
+
+bind-mount.c, bubblewrap.c, network.c, utils.c
+
+bubblewrap
+Copyright (C) 2016 Alexander Larsson
+SPDX-License-Identifier: LGPL-2.0-or-later
+
+This program is free software; you can redistribute it and/or
+modify it under the terms of the GNU Lesser General Public
+License as published by the Free Software Foundation; either
+version 2 of the License, or (at your option) any later version.
+
+This library is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
+Lesser General Public License for more details.
+
+You should have received a copy of the GNU Lesser General Public
+License along with this library. If not, see <http://www.gnu.org/licenses/>.
+
+bind-mount.h, network.h, utils.h
+
+bubblewrap
+Copyright (C) 2016 Alexander Larsson
+SPDX-License-Identifier: LGPL-2.0-or-later
+
+This program is free software; you can redistribute it and/or
+modify it under the terms of the GNU Lesser General Public
+License as published by the Free Software Foundation; either
+version 2 of the License, or (at your option) any later version.
+
+This library is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+Lesser General Public License for more details.
+
+You should have received a copy of the GNU Lesser General Public
+License along with this library. If not, see <http://www.gnu.org/licenses/>.

@@ -1,0 +1,37 @@
+{
+  "name": "tunnelcodex-executor",
+  "publisher": "tunnelcodex",
+  "displayName": "TunnelCodex Executor",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "description": "Linux execution companion for TunnelCodex over VS Code Remote Tunnels. No model login or key required.",
+  "main": "./server.js",
+  "extensionKind": [
+    "workspace"
+  ],
+  "engines": {
+    "vscode": "^1.150.0"
+  },
+  "activationEvents": [
+    "onCommand:_tunnelcodex.transport.v1"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    },
+    "virtualWorkspaces": {
+      "supported": true
+    }
+  },
+  "files": [
+    "server.js",
+    "wire.js",
+    "bin/**/*",
+    "third_party/**/*",
+    "README.md",
+    "NOTICE.txt",
+    "LICENSE*",
+    "runtime.json",
+    "THIRD_PARTY_NOTICES.md"
+  ]
+}

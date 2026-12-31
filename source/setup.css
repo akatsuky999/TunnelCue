@@ -1,0 +1,200 @@
+body[data-onboarding='loading'] {
+  visibility: hidden;
+}
+body[data-onboarding='true'] > :not(#setupScreen) {
+  display: none !important;
+}
+#setupScreen {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: max(20px, min(7vw, 40px));
+  scrollbar-width: thin;
+}
+#setupInner {
+  width: min(100%, 284px);
+  min-width: 0;
+  margin: auto;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+#setupBrand,
+#welcomeMark {
+  display: grid;
+  place-items: center;
+  margin-bottom: 12px;
+}
+#setupBrand svg,
+#welcomeMark svg {
+  width: 46px;
+  height: 46px;
+  stroke-width: 2.2;
+}
+#setupHeading,
+#intro h2 {
+  font-size: clamp(19px, 1.63em, 27px);
+  line-height: 1.26;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  margin: 0;
+  text-wrap: balance;
+}
+#route {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  margin: 24px 0 28px;
+}
+.routeHosts,
+.endpoint,
+.routeLink {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.routeHosts {
+  width: 100%;
+  min-width: 0;
+  gap: 12px;
+}
+.routeLink {
+  color: var(--dim);
+}
+.routeLink svg {
+  stroke-width: 1.4;
+  width: 19px;
+  height: 19px;
+}
+.endpoint {
+  font-size: 1em;
+  font-weight: 500;
+  min-width: 0;
+  gap: 6px;
+}
+.endpoint:first-child {
+  flex: none;
+}
+.endpoint svg {
+  width: 17px;
+  height: 17px;
+}
+#tunnelName {
+  min-width: 0;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+#tunnelPath {
+  font: var(--detail-size)/1.55 var(--mono);
+  color: var(--dim);
+  min-width: 0;
+  user-select: text;
+}
+#setupError,
+#help {
+  margin: 0 0 18px;
+  font-size: 1em;
+  color: var(--err);
+  text-align: left;
+  line-height: 1.55;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+#setupActions {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+}
+#setupActions .primary,
+#connect {
+  padding: 8px 16px;
+  min-height: 36px;
+  font-weight: 520;
+  border-radius: 11px;
+  max-width: 100%;
+}
+#setupActions .primary {
+  width: 100%;
+  position: relative;
+}
+#setupActions .primary:not(:disabled):hover,
+#connect:enabled:hover {
+  background: color-mix(in srgb, var(--fg) 88%, var(--panel));
+}
+#setupScreen[aria-busy='true'] .primary {
+  opacity: 0.76;
+}
+#setupScreen[aria-busy='true'] .primary::before {
+  content: '';
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  border-right-color: transparent;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #setupScreen[aria-busy='true'] .primary::before {
+    animation: connecting 0.85s linear infinite;
+  }
+  @keyframes connecting {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+}
+#setupLinks {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 12px;
+  gap: 14px;
+}
+#setupLinks button,
+#retrySetup {
+  padding: 3px 6px;
+  font-size: max(12px, var(--detail-size));
+  color: var(--dim);
+  flex: 0 1 auto;
+}
+#setupLinks button:enabled:hover,
+#retrySetup:enabled:hover {
+  color: var(--fg);
+}
+#setupLinks:has(#installExecutor:not([hidden]))::before {
+  content: '';
+  width: 1px;
+  height: 12px;
+  flex: none;
+  background: var(--line);
+}
+#installExecutor {
+  order: -1;
+}
+@media (max-height: 450px) {
+  #setupScreen {
+    padding-block: 12px;
+  }
+  #setupBrand svg,
+  #welcomeMark svg {
+    width: 34px;
+    height: 34px;
+  }
+  #setupBrand,
+  #welcomeMark {
+    margin-bottom: 6px;
+  }
+  #route {
+    margin: 14px 0 18px;
+  }
+  #setupLinks {
+    margin-top: 7px;
+  }
+}
+@media (max-width: 320px) {
+  #setupLinks {
+    gap: 7px;
+  }
+  .routeHosts {
+    gap: 8px;
+  }
+}

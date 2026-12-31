@@ -1,0 +1,28 @@
+{
+  "name": "tunnelcodex",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.16.0"
+  },
+  "scripts": {
+    "test": "node --test --test-timeout=60000 tests/*.test.js",
+    "package": "node scripts/build.mjs",
+    "test:ui": "node scripts/test-ui.mjs",
+    "test:native": "node tests/native-stream.cjs && node tests/native-resize.cjs && node tests/native-history.cjs",
+    "audit:public": "node scripts/audit.mjs",
+    "test:linux": "node tests/linux.cjs",
+    "test:vsix": "node tests/vsix.cjs",
+    "audit:source": "node scripts/audit.mjs --source-only",
+    "verify": "npm run audit:source && npm test && npm run package && npm run audit:public",
+    "verify:mac": "npm run verify && npm run test:ui && npm run test:native && npm run test:vsix"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "4.1.1",
+    "vscode-uri": "3.1.0",
+    "playwright": "1.62.1",
+    "prettier": "3.10.3",
+    "yauzl": "3.4.0"
+  }
+}

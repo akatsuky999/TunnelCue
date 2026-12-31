@@ -1,0 +1,258 @@
+#messages .work,
+#messages .tool {
+  --step-icon: 1.12em;
+  --step-inset: calc(var(--step-icon) + 7px);
+  --fold-time: var(--duration-basic, 150ms);
+  min-width: 0;
+  margin: 0;
+  color: var(--dim);
+  font-size: var(--chat-font-size, 1em);
+  line-height: 1.46;
+}
+#messages .workTitle,
+#messages .receipt > summary {
+  display: flex;
+  align-items: center;
+  max-width: 100%;
+  width: fit-content;
+  min-height: max(1.55em, 20px);
+  gap: 5px;
+  border-radius: 4px;
+  cursor: pointer;
+  color: inherit;
+  outline-offset: 2px;
+  transition: color var(--duration-basic, 150ms) ease;
+}
+#messages :is(.workTitle, .receipt > summary)::after {
+  display: none;
+}
+#messages :is(.workTitle, .receipt > summary):is(:hover, :focus-visible),
+#messages :is(.work, .receipt)[open] > summary {
+  color: var(--fg);
+}
+#messages :is(.workTitle, .receipt > summary) > svg {
+  width: var(--step-icon);
+  height: var(--step-icon);
+  flex-shrink: 0;
+}
+#messages .receipt > summary > svg:first-child {
+  margin-right: 2px;
+}
+#messages summary > svg.foldArrow {
+  margin-left: -3px;
+  height: 1em;
+  width: 1em;
+  transition:
+    transform var(--duration-basic, 150ms) var(--ease-enter, ease),
+    opacity var(--duration-moderate, 200ms) ease;
+}
+#messages details[open] > summary > svg.foldArrow {
+  transform: rotate(90deg);
+}
+@media (hover: hover) {
+  #messages .receipt:not([open]) > summary:not(:is(:hover, :focus-visible)) .foldArrow {
+    opacity: 0;
+  }
+}
+.activity-caption,
+.receipt-title {
+  min-width: 0;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+#messages .workTitle .activity-caption {
+  font-weight: 400;
+}
+#messages .steps {
+  min-width: 0;
+  margin: 5px 0 1px 4px;
+  padding: 0 0 0 10px;
+  border-inline-start: 1px solid var(--line);
+}
+#messages .steps > .receipt + .receipt {
+  margin-top: 3px;
+}
+#messages .receipt .tag:empty {
+  display: none;
+}
+#messages .receipt .tag {
+  color: var(--dim);
+  font-size: var(--detail-size, 0.93em);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 44%;
+}
+#messages .receipt .jump {
+  display: flex;
+  min-height: 22px;
+  font-size: var(--detail-size, 0.93em);
+}
+#messages .warning .receipt > summary {
+  color: var(--vscode-editorWarning-foreground, var(--err));
+}
+#messages .warning .receipt-title,
+#messages .warning .receipt .tag {
+  color: inherit;
+}
+#messages .stepMore {
+  color: var(--dim);
+  font-size: var(--detail-size, 0.93em);
+  min-height: 22px;
+  margin-top: 4px;
+  gap: 5px;
+}
+#messages .stepMore:hover {
+  color: var(--fg);
+}
+#messages .receipt .toolBody:not(:empty) {
+  margin: 5px 0 7px;
+}
+#messages .stepShell {
+  background: var(--wash);
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  min-width: 0;
+  overflow: hidden;
+  font: 400 var(--chat-code-font-size, 0.94em)/1.5 var(--mono);
+}
+#messages .stepCommand,
+#messages .stepOutput {
+  position: relative;
+  padding: 7px 8px;
+}
+#messages .stepCommand + .stepOutput {
+  border-top: 1px solid var(--line);
+}
+#messages .stepCommand {
+  padding-right: 32px;
+}
+#messages .stepCommand pre,
+#messages .stepOutput .stepLog {
+  font: inherit;
+  margin: 0;
+  padding: 0;
+  color: var(--fg);
+  background: none;
+  border-radius: 0;
+  max-height: none;
+  overflow: auto;
+  cursor: text;
+}
+#messages .stepCommand pre {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+#messages .stepCommand pre::before {
+  content: '$ ';
+  color: var(--dim);
+  user-select: none;
+}
+#messages .stepCommand:not(.unclamped) pre {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+#messages .stepCommand pre[role='button'] {
+  cursor: pointer;
+}
+#messages .stepOutput .stepLog {
+  white-space: pre;
+  color: var(--dim);
+  max-height: min(9rem, 32vh);
+  overflow-wrap: normal;
+  tab-size: 4;
+  font-variant-ligatures: none;
+}
+#messages .stepCopy {
+  position: absolute;
+  top: 3px;
+  right: 4px;
+  min-height: 23px;
+  width: 23px;
+  padding: 4px;
+  border-radius: 5px;
+  color: var(--dim);
+  background: var(--panel);
+  transition: opacity var(--duration-basic, 150ms) ease;
+}
+#messages .stepCopy:hover {
+  color: var(--fg);
+}
+@media (hover: hover) {
+  #messages :is(.stepCommand, .stepOutput):not(:hover, :focus-within) > .stepCopy {
+    opacity: 0;
+  }
+}
+#messages .stepProse {
+  max-height: min(8.75rem, 32vh);
+  overflow: auto;
+  padding-inline-start: var(--step-inset);
+  color: var(--dim);
+  font: inherit;
+  overflow-wrap: anywhere;
+}
+#messages .stepProse :is(h2, h3, h4, h5, p, ul, ol, li) {
+  margin: 0;
+  font: inherit;
+}
+#messages .stepProse :is(h2, h3, h4, h5) {
+  font-weight: 550;
+}
+#messages .stepProse :is(p, h2, h3, h4, h5, ul, ol) + * {
+  margin-top: 4px;
+}
+#messages .stepProse :is(ul, ol) {
+  padding-inline-start: 1.3em;
+}
+#messages .stepProse :is(ul, ol) li + li {
+  margin-top: 2px;
+}
+#messages .stepProse pre {
+  height: auto;
+  max-height: none;
+}
+#messages .stepProse:focus-visible,
+#messages .stepShell :focus-visible {
+  outline: 1px solid var(--vscode-focusBorder, var(--accent));
+  outline-offset: -1px;
+}
+#messages .receipt:is([data-kind='thought'], [data-kind='comment']) {
+  --fold-time: var(--duration-relaxed, 300ms);
+}
+@supports (interpolate-size: allow-keywords) {
+  #messages :is(.work, .receipt)::details-content {
+    interpolate-size: allow-keywords;
+    height: 0;
+    opacity: 0;
+    overflow: clip;
+    transition:
+      height var(--fold-time) cubic-bezier(0.19, 1, 0.22, 1),
+      opacity var(--fold-time) ease,
+      content-visibility var(--fold-time) allow-discrete;
+  }
+  #messages :is(.work, .receipt)[open]::details-content {
+    height: auto;
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #messages :is(.work, .receipt)::details-content,
+  #messages :is(.workTitle, .receipt > summary, .foldArrow, .stepCopy) {
+    transition: none !important;
+  }
+}
+@media (max-width: 320px) {
+  #messages .steps {
+    margin-inline-start: 1px;
+    padding-inline-start: 7px;
+  }
+  #messages .stepProse {
+    padding-inline-start: 3px;
+  }
+}
+body.vscode-reduce-motion #messages :is(.work, .receipt)::details-content,
+body.vscode-reduce-motion #messages :is(.workTitle, .receipt > summary, .foldArrow, .stepCopy) {
+  transition: none !important;
+}

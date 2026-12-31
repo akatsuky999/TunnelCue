@@ -1,0 +1,237 @@
+{
+  "name": "tunnelcodex",
+  "publisher": "tunnelcodex",
+  "version": "0.1.0",
+  "displayName": "TunnelCodex",
+  "description": "Use the Codex agent on macOS to work on a Linux host over VS Code Remote Tunnels. No SSH required.",
+  "engines": {
+    "vscode": "^1.150.0"
+  },
+  "license": "Apache-2.0",
+  "extensionKind": [
+    "ui"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    },
+    "virtualWorkspaces": {
+      "supported": true
+    }
+  },
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./extension.js",
+  "files": [
+    "*.js",
+    "*.css",
+    "*.svg",
+    "README.md",
+    "marked.LICENSE.txt",
+    "vendor/jose/dist/webapi/**/*.js",
+    "vendor/jose/package.json",
+    "vendor/jose/LICENSE.md",
+    "LICENSE",
+    "NOTICE",
+    "bundle/*",
+    "runtime.json",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "contributes": {
+    "viewsContainers": {
+      "secondarySidebar": [
+        {
+          "id": "tunnelCodexSidebar",
+          "title": "TunnelCodex",
+          "icon": "tunnel.svg",
+          "when": "tunnelCodex.available"
+        }
+      ]
+    },
+    "views": {
+      "tunnelCodexSidebar": [
+        {
+          "type": "webview",
+          "id": "tunnelCodex.chat",
+          "name": "TunnelCodex",
+          "when": "tunnelCodex.available"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "tunnelCodex.start",
+        "title": "Open Project Chat",
+        "category": "TunnelCodex"
+      },
+      {
+        "command": "tunnelCodex.stop",
+        "title": "Disconnect Project",
+        "category": "TunnelCodex"
+      },
+      {
+        "command": "tunnelCodex.diagnostics",
+        "title": "Run Isolated Check",
+        "category": "TunnelCodex"
+      },
+      {
+        "command": "tunnelCodex.attachFile",
+        "title": "添加文件到 TunnelCodex",
+        "category": "TunnelCodex"
+      },
+      {
+        "command": "tunnelCodex.attachSelection",
+        "title": "将选区或当前文件添加到 TunnelCodex",
+        "category": "TunnelCodex"
+      },
+      {
+        "command": "tunnelCodex.connect",
+        "title": "Connect Current Workspace",
+        "category": "TunnelCodex"
+      },
+      {
+        "command": "tunnelCodex.login",
+        "title": "使用 ChatGPT 登录",
+        "category": "TunnelCodex"
+      },
+      {
+        "command": "tunnelCodex.logout",
+        "title": "退出本插件授权",
+        "category": "TunnelCodex"
+      },
+      {
+        "command": "tunnelCodex.usage",
+        "title": "查看用量",
+        "category": "TunnelCodex"
+      },
+      {
+        "command": "tunnelCodex.checkPlan",
+        "title": "核对点数限制",
+        "category": "TunnelCodex"
+      },
+      {
+        "command": "tunnelCodex.newChat",
+        "title": "新建对话",
+        "category": "TunnelCodex"
+      },
+      {
+        "command": "tunnelCodex.history",
+        "title": "查看历史对话",
+        "category": "TunnelCodex"
+      },
+      {
+        "command": "tunnelCodex.setup",
+        "title": "配置当前 Tunnel / Set Up This Tunnel",
+        "category": "TunnelCodex"
+      },
+      {
+        "command": "tunnelCodex.servers",
+        "title": "管理服务器 / Manage Servers",
+        "category": "TunnelCodex"
+      },
+      {
+        "command": "tunnelCodex.check",
+        "title": "检查连接 / Check Connection",
+        "category": "TunnelCodex"
+      },
+      {
+        "command": "tunnelCodex.installExecutor",
+        "title": "安装远端执行器 / Install Remote Executor",
+        "category": "TunnelCodex"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "tunnelCodex.attachFile",
+          "when": "tunnelCodex.configured && !explorerResourceIsFolder && resourceScheme == vscode-remote",
+          "group": "navigation@81"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "tunnelCodex.start",
+          "when": "tunnelCodex.available"
+        },
+        {
+          "command": "tunnelCodex.stop",
+          "when": "tunnelCodex.configured"
+        },
+        {
+          "command": "tunnelCodex.diagnostics",
+          "when": "tunnelCodex.configured"
+        },
+        {
+          "command": "tunnelCodex.attachFile",
+          "when": "tunnelCodex.configured"
+        },
+        {
+          "command": "tunnelCodex.attachSelection",
+          "when": "tunnelCodex.configured"
+        },
+        {
+          "command": "tunnelCodex.connect",
+          "when": "tunnelCodex.configured"
+        },
+        {
+          "command": "tunnelCodex.login",
+          "when": "tunnelCodex.configured"
+        },
+        {
+          "command": "tunnelCodex.logout",
+          "when": "isMac && !isWeb"
+        },
+        {
+          "command": "tunnelCodex.usage",
+          "when": "isMac && !isWeb"
+        },
+        {
+          "command": "tunnelCodex.checkPlan",
+          "when": "tunnelCodex.configured"
+        },
+        {
+          "command": "tunnelCodex.newChat",
+          "when": "tunnelCodex.configured"
+        },
+        {
+          "command": "tunnelCodex.history",
+          "when": "tunnelCodex.configured"
+        },
+        {
+          "command": "tunnelCodex.setup",
+          "when": "isMac && !isWeb"
+        },
+        {
+          "command": "tunnelCodex.servers",
+          "when": "isMac && !isWeb"
+        },
+        {
+          "command": "tunnelCodex.check",
+          "when": "tunnelCodex.configured"
+        },
+        {
+          "command": "tunnelCodex.installExecutor",
+          "when": "tunnelCodex.available"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "tunnelCodex.attachSelection",
+          "when": "tunnelCodex.configured && resourceScheme == vscode-remote",
+          "group": "navigation@81"
+        }
+      ]
+    }
+  },
+  "categories": [
+    "Machine Learning",
+    "Other"
+  ],
+  "keywords": [
+    "remote tunnels",
+    "Linux",
+    "coding agent",
+    "macOS"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "version": "0.179.0-alpha.5.1",
+  "linux": {
+    "x64": {
+      "target": "x86_64-unknown-linux-musl",
+      "archive": "0911a3446141d75ecd94b0706d58a1d11505bbefcc4d5036082e194bf4c3a050",
+      "sha256": "4cf723f515a34d74cf04e10fa88292e5a29476340bf839d0fa5d9d56117d7313",
+      "bwrap": {
+        "archive": "ab9b5f5e4b5ae4fb1dc845aca597a842b71878b4789ff5b9eae7d16e35aeaf55",
+        "sha256": "512b7d47b27de10e13e86525a03d43c1a85422021b013bb15dc6384ae51f6425"
+      }
+    },
+    "arm64": {
+      "target": "aarch64-unknown-linux-musl",
+      "archive": "ff37fc8d38b21ccfb2a3a10206d20c4b16b4930cd6fd637b39d7977a3a4595e5",
+      "sha256": "3db9697a29bda570d5545979d756fb310f252930467c9ae61a49ed2b208d893c",
+      "bwrap": {
+        "archive": "ed2003f9af5b329a1515a4c4d14f2f80fa1f429fb37bdb0d208b7f082055aa08",
+        "sha256": "0d784834f1674ff02aee25b42f2cbcfd27c5305863806cd6475d0eac8e33c378"
+      }
+    }
+  }
+}
