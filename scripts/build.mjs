@@ -21,6 +21,7 @@ for (const [folder, name, kind] of [
 ]) {
   const manifest = await json(folder + '/package.json');
   assert.equal(manifest.name, name);
+  assert.equal(manifest.displayName, kind === 'ui' ? 'TunnelCue' : 'TunnelCue Executor');
   assert.equal(manifest.publisher, 'tunnelcodex');
   assert.deepEqual(manifest.extensionKind, [kind]);
   assert.equal(manifest.version, version);
@@ -49,7 +50,8 @@ async function installBinary(arch, tool) {
       if (e.code !== 'ENOENT') throw e;
     }))
   ) {
-    if (process.env.TUNNELCODEX_OFFLINE === '1') throw Error('Missing verified archive ' + name);
+    if (process.env.TUNNELCUE_OFFLINE === '1' || process.env.TUNNELCODEX_OFFLINE === '1')
+      throw Error('Missing verified archive ' + name);
     const url =
       'https://github.com/openai/codex/releases/download/rust-v' + runtime.version + '/' + name;
     const download = path.join(stage, randomUUID());
@@ -119,8 +121,8 @@ function pack(folder, file) {
     },
   );
 }
-const executor = 'TunnelCodex-Executor-' + version + '.vsix';
-const mac = 'TunnelCodex-' + version + '.vsix';
+const executor = 'TunnelCue-Executor-' + version + '.vsix';
+const mac = 'TunnelCue-' + version + '.vsix';
 try {
   for (const dir of ['remote', 'source']) {
     const to = path.join(stage, dir);

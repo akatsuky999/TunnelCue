@@ -310,7 +310,7 @@ function noticeFor(s, reason) {
     const see = '查看对话';
     void Promise.resolve(
       w.showInformationMessage(
-        'TunnelCodex · ' + (s.title || '后台对话').slice(0, 40) + ' · ' + reason,
+        'TunnelCue · ' + (s.title || '后台对话').slice(0, 40) + ' · ' + reason,
         see,
       ),
     )
@@ -413,7 +413,7 @@ async function logout() {
   const ok = '退出本插件';
   if (
     (await w.showWarningMessage(
-      '退出 TunnelCodex 授权并关闭连接？加密历史会保留。',
+      '退出 TunnelCue 授权并关闭连接？加密历史会保留。',
       { modal: true },
       ok,
     )) !== ok
@@ -1050,7 +1050,7 @@ async function diagnostics() {
   await initVault;
   currentRules();
   const reply = await w.showInformationMessage(
-    '验证 TunnelCodex 与远端的连接？',
+    '验证 TunnelCue 与远端的连接？',
     {
       modal: true,
       detail:
@@ -1084,7 +1084,7 @@ async function diagnostics() {
     proof = await w.withProgress(
       {
         location: v.ProgressLocation.Notification,
-        title: 'TunnelCodex · 远程读写验收',
+        title: 'TunnelCue · 远程读写验收',
         cancellable: false,
       },
       (p) =>
@@ -1407,7 +1407,7 @@ async function attach(kind, uri) {
     uris = [editor.document.uri];
   } else
     uris = await w.showOpenDialog({
-      title: '添加文件到 TunnelCodex',
+      title: '添加文件到 TunnelCue',
       openLabel: '添加',
       defaultUri: root.with({ path: root.path + '/' }),
       canSelectMany: true,
@@ -2519,7 +2519,7 @@ const protect =
     try {
       return await fn(...args);
     } catch (e) {
-      w.showErrorMessage('TunnelCodex · ' + note(e));
+      w.showErrorMessage('TunnelCue · ' + note(e));
     }
   };
 function refresh() {

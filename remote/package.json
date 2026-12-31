@@ -1,10 +1,10 @@
 {
   "name": "tunnelcodex-executor",
   "publisher": "tunnelcodex",
-  "displayName": "TunnelCodex Executor",
+  "displayName": "TunnelCue Executor",
   "version": "0.1.0",
   "license": "Apache-2.0",
-  "description": "Linux execution companion for TunnelCodex over VS Code Remote Tunnels. No model login or key required.",
+  "description": "Linux execution companion for TunnelCue over VS Code Remote Tunnels. No model login or key required.",
   "main": "./server.js",
   "extensionKind": [
     "workspace"

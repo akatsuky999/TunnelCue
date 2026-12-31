@@ -29,7 +29,7 @@ The CLI test expects VS Code in the standard macOS Applications directory. The o
 
 Both runtime manifests are pinned to the same [Codex release](https://github.com/openai/codex/releases/tag/rust-v0.179.0-alpha.5.1). The build verifies the SHA-256 of each downloaded archive and extracted executable. It stages the two Linux executors and their matching sandbox helpers, packages the companion and embeds that exact VSIX in the Mac package. A fixed ZIP timestamp and UTC time zone make same-toolchain builds comparable.
 
-The first package build fetches official assets over HTTPS. To rebuild offline, provide verified archives in `.cache/`. For each `target` listed in `remote/runtime.json` use `codex-exec-server-<target>.tar.gz` and `bwrap-<target>.tar.gz`. With dependencies installed, run `TUNNELCODEX_OFFLINE=1 npm run package`. Missing files or digest mismatches stop the build.
+The first package build fetches official assets over HTTPS. To rebuild offline, provide verified archives in `.cache/`. For each `target` listed in `remote/runtime.json` use `codex-exec-server-<target>.tar.gz` and `bwrap-<target>.tar.gz`. With dependencies installed, run `TUNNELCUE_OFFLINE=1 npm run package`. Missing files or digest mismatches stop the build.
 
 Review changes to `wire.js` and `runtime.json` in both extensions together. Include synthetic regression tests for any changes to storage, permissions, approval routing, cancellation or stream handling. Avoid recording real user identities, directories, inputs, tool logs or tokens.
 

@@ -1,15 +1,17 @@
 <h1 align="center">
   <img src="docs/images/logo.svg" width="72" height="72" alt=""><br>
-  TunnelCodex
+  TunnelCue
 </h1>
 
 <p align="center"><strong>English</strong> &nbsp;·&nbsp; <a href="README.zh-CN.md">简体中文</a></p>
 
-TunnelCodex is a VS Code extension for environments where SSH access is restricted. It lets the official Codex agent on your Mac edit files and run commands on a remote Linux server through [VS Code Remote Tunnels](https://code.visualstudio.com/docs/remote/tunnels).
+TunnelCue is a VS Code extension for environments where SSH access is restricted. It lets the official Codex agent on your Mac edit files and run commands on a remote Linux server through [VS Code Remote Tunnels](https://code.visualstudio.com/docs/remote/tunnels).
 
 Your Mac handles ChatGPT sign-in and sends model requests to OpenAI. The Linux server needs no OpenAI connection or credentials.
 
 ## Quick start
+
+The v0.1.0 release still uses the name **TunnelCodex**. Builds from this branch use **TunnelCue**.
 
 You’ll need VS Code 1.150+ on macOS, a ChatGPT account that supports app authorization, and a working tunnel to Linux (x86-64 or ARM64).
 
@@ -27,7 +29,7 @@ npm run package
 
 1. Install the official [Codex extension](https://marketplace.visualstudio.com/items?itemName=openai.chatgpt) on your Mac. Download `TunnelCodex-0.1.0.vsix` from **Releases** and choose **Extensions → … → Install from VSIX…**.
 
-2. Open one trusted project folder through the tunnel. Click **TunnelCodex → 连接项目** (Connect). If prompted, select **安装到当前 Tunnel** to install the bundled executor.
+2. Open one trusted project folder through the tunnel. Select **连接项目** (Connect) in the extension sidebar. If prompted, select **安装到当前 Tunnel** to install the bundled executor.
 
 3. Check the host, user and folder, then click **确认并绑定** (Confirm). Choose **Continue with ChatGPT** on your Mac and review your plan usage.
 

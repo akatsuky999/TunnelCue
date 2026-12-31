@@ -38,7 +38,7 @@ function metadata(data, thread) {
     row?.type === 'session_meta' &&
       m?.id === thread &&
       m.session_id === thread &&
-      m.originator === NAME &&
+      (m.originator === NAME || m.originator === 'TunnelCodex') &&
       m.model_provider === PROVIDER &&
       supportedWriter(m.cli_version) &&
       !m.parent_thread_id &&

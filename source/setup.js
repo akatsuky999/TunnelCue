@@ -41,7 +41,7 @@ class Setup {
     const current = this.servers.current(root);
     ok(
       this.pin && current && scope(this.pin) === scope(current),
-      '请先在 TunnelCodex 中配置并确认当前服务器。',
+      '请先在 TunnelCue 中配置并确认当前服务器。',
     );
     return this.pin;
   }
@@ -71,7 +71,7 @@ class Setup {
       if (action === 'installExecutor') {
         const yes = '安装到当前 Tunnel';
         const decision = await w.showInformationMessage(
-          '安装 TunnelCodex Executor？',
+          '安装 TunnelCue Executor？',
           {
             modal: true,
             detail:
@@ -115,7 +115,7 @@ class Setup {
         await this.probe(root, peer, signal);
         guard();
         void w.showInformationMessage(
-          'TunnelCodex · ' + peer.user + '@' + peer.host + ' · Linux ' + peer.arch + ' · 连接正常',
+          'TunnelCue · ' + peer.user + '@' + peer.host + ' · Linux ' + peer.arch + ' · 连接正常',
         );
         return true;
       }
@@ -205,7 +205,7 @@ class Setup {
       action: 'connect',
     });
     const item = await w.showQuickPick(list, {
-      title: 'TunnelCodex · 管理服务器',
+      title: 'TunnelCue · 管理服务器',
       placeHolder: '选择项目',
     });
     signal.throwIfAborted();

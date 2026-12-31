@@ -118,7 +118,7 @@ const version = require('../source/package.json').version;
     assert(await page.locator('#bindServer').isDisabled());
     await send({
       missing: true,
-      issue: '未发现 TunnelCodex Executor。请安装到当前 Tunnel；若刚安装，请重载窗口再试。',
+      issue: '未发现 TunnelCue Executor。请安装到当前 Tunnel；若刚安装，请重载窗口再试。',
     });
     await page.locator('#setupScreen').evaluate((e) => (e.scrollTop = 0));
     await shot('executor');

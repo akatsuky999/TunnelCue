@@ -5,7 +5,7 @@
 ```text
 Mac                                             Linux
 VS Code Desktop                                 VS Code Server
-  TunnelCodex (UI) ───── Remote Tunnel ──────── TunnelCodex Executor
+  TunnelCue (UI) ─────── Remote Tunnel ──────── TunnelCue Executor
       │           signed VS Code commands          │
       │           and workspace file APIs          │ stdio
       ├─ local Unix socket relay                   └─ codex-exec-server
@@ -14,9 +14,13 @@ VS Code Desktop                                 VS Code Server
       └─ local SecretStorage and encrypted files
 ```
 
-The UI extension (`tunnelcodex.tunnelcodex`) runs in VS Code's local extension host. The companion (`tunnelcodex.tunnelcodex-executor`) runs in the workspace extension host. VS Code owns Tunnel authentication and connectivity. TunnelCodex does not open an SSH session, forward an application port, start a public server, or require a second model client on Linux.
+The UI extension (`tunnelcodex.tunnelcodex`) runs in VS Code's local extension host. The companion (`tunnelcodex.tunnelcodex-executor`) runs in the workspace extension host. VS Code owns Tunnel authentication and connectivity. TunnelCue does not open an SSH session, forward an application port, start a public server, or require a second model client on Linux.
 
 The official Mac app-server supplies thread management and tool orchestration. The Mac makes the HTTPS requests for ChatGPT authorization, model discovery and inference. Inference is performed by OpenAI. Linux runs the official execution component from the pinned distribution. The connection can be tested independently of registration.
+
+## Upgrade compatibility
+
+TunnelCue keeps the v0.1.0 extension IDs, command identifiers, storage keys and transport protocol so existing installations retain their bindings and encrypted conversations. New sign-ins request the TunnelCue name. A registration created before the rename can retain its original label. Restoring a checkpoint accepts either exact client name and still validates the account scope, thread, provider, workspace and snapshot integrity.
 
 ## Binding a project
 

@@ -1,5 +1,5 @@
-TunnelCodex Executor
-Copyright 2026 TunnelCodex contributors
+TunnelCue Executor
+Copyright 2026 TunnelCue contributors
 
 The binary release embeds unmodified Linux x86_64 and aarch64 musl builds of
 OpenAI codex-exec-server 0.179.0-alpha.5.1.
@@ -11,7 +11,7 @@ Bundled bwrap executables from the same Codex release include Bubblewrap
 under LGPL-2.0-or-later. See third_party/vendor/bubblewrap/COPYING and
 third_party/BUILDING.md for source and build information.
 
-On 2026-12-31 TunnelCodex removed comments from the included Linux helper
+On 2026-12-31 TunnelCue removed comments from the included Linux helper
 source, headers and build scripts. The packaged executables are unmodified.
 Original source notices for third_party/vendor/bubblewrap follow.
 

@@ -9,13 +9,13 @@ exports.html = () => {
   return `<!doctype html><html lang="zh-CN"><head>
  <meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'nonce-${nonce}'; script-src 'nonce-${nonce}'; img-src data:; base-uri 'none'; form-action 'none'">
  <meta name="viewport" content="width=device-width,initial-scale=1">
- <title>TunnelCodex</title><style nonce="${nonce}">${load('chat.css')}\n${load('activity.css')}
+ <title>TunnelCue</title><style nonce="${nonce}">${load('chat.css')}\n${load('activity.css')}
 ${load('live.css')}\n${load('setup.css')}</style></head>
  <body data-onboarding="loading">
  <section id="setupScreen" aria-labelledby="setupHeading" hidden>
   <div id="setupInner">
    <div id="setupBrand" aria-hidden="true">${load('tunnel.svg')}</div>
-   <h1 id="setupHeading">TunnelCodex</h1>
+   <h1 id="setupHeading">TunnelCue</h1>
    <div id="route">
     <div class="routeHosts">
      <span class="endpoint" data-icon="laptop">Mac</span>
@@ -63,7 +63,7 @@ ${load('live.css')}\n${load('setup.css')}</style></head>
  <main id="main">
   <section id="intro" hidden>
     <div id="welcomeMark" aria-hidden="true">${load('tunnel.svg')}</div>
-    <h2 id="welcome">TunnelCodex</h2>
+    <h2 id="welcome">TunnelCue</h2>
     <p id="help" role="status" hidden></p>
     <div id="quick">
      <button data-icon="tree" data-prompt="梳理当前项目的结构，指出入口文件和运行方式。">了解项目结构</button>
@@ -91,14 +91,14 @@ ${load('live.css')}\n${load('setup.css')}</style></head>
   </div>
   <section id="planDock" aria-label="当前执行计划" hidden></section>
   <div id="bar">
-   <button id="local" data-icon="laptop" title="模型与执行位置"><span id="state">TunnelCodex</span></button>
+   <button id="local" data-icon="laptop" title="模型与执行位置"><span id="state">TunnelCue</span></button>
    <button id="projectBtn" data-icon="folder" title="当前工作区"><span id="folder"></span><span data-icon="down"></span></button>
    <div id="planUsage" hidden><button id="manageUsage" title="管理 ChatGPT 用量" aria-label="正在使用 ChatGPT 套餐，管理用量"><span>ChatGPT 套餐</span><span data-icon="external" aria-hidden="true"></span></button></div>
   </div>
   <div id="composer">
    <div id="steerMode" hidden><span>即时补充给当前轮次</span><button id="cancelSteer" data-icon="close" title="取消即时补充"></button></div>
    <div id="attachments" hidden></div>
-   <textarea id="input" maxlength="24000" aria-label="向 TunnelCodex 提问" rows="2" placeholder="输入任务…"></textarea>
+   <textarea id="input" maxlength="24000" aria-label="向 TunnelCue 提问" rows="2" placeholder="输入任务…"></textarea>
    <div id="controls">
     <button id="plus" data-icon="plus" title="添加文件、选区或图片"></button>
     <button id="permission" aria-haspopup="menu" aria-expanded="false" title="权限"><span id="mode"></span></button>

@@ -5,7 +5,7 @@ const { requireThat: check } = require('./policy');
 const ISSUER = 'https://auth.openai.com';
 const API = 'https://api.openai.com/v1';
 const DYNAMIC = 'dynamic_agent_client';
-const NAME = 'TunnelCodex';
+const { displayName: NAME } = require('./package.json');
 const PROVIDER = 'openai_chatgpt_plan';
 const SCOPE = 'openid profile email offline_access resource.invoke chatgpt.tokens.use.direct';
 const random = () => crypto.randomBytes(32).toString('base64url');
@@ -91,7 +91,7 @@ async function browser(a, open, signal) {
       if (url.searchParams.get('state') !== a.state) return no(400, 'Invalid state');
       try {
         const form = callback(a, url);
-        no(200, 'TunnelCodex 已收到回调。请返回 VS Code 查看套餐授权结果，可以关闭此标签页。');
+        no(200, NAME + ' 已收到回调。请返回 VS Code 查看套餐授权结果，可以关闭此标签页。');
         finish(null, form);
       } catch (e) {
         no(400, '授权未完成，请返回 VS Code。');

@@ -66,7 +66,7 @@ test('ChatGPT registration, browser callback, plan opt-in, token rotation and re
     registration = url.searchParams;
     hosts.push(registration.get('ext_agent_host_id'));
     const fresh = registration.get('client_id') !== 'dynamic_agent_client';
-    if (!fresh) assert.equal(registration.get('agent_name_hint'), 'TunnelCodex');
+    if (!fresh) assert.equal(registration.get('agent_name_hint'), 'TunnelCue');
     else assert.equal(registration.get('client_id'), client);
     const callback = new URL(registration.get('redirect_uri'));
     assert.equal(callback.hostname, '127.0.0.1');

@@ -28,7 +28,7 @@ The extension does not provide telemetry or its own cloud backend. VS Code, the 
 
 ## Removing access
 
-Use **TunnelCodex → 退出本插件授权** on the Mac to revoke the current authorization and clear the session. If remote revocation cannot be confirmed, review connected apps in ChatGPT. The local host identifier and previous client binding are retained for subsequent sign-in. Removing a server binding does not delete history, rules, keys or remote projects. Delete unwanted conversations in the sidebar before removing a binding. Keep backups only in a location suitable for confidential data.
+Use **TunnelCue → 退出本插件授权** on the Mac to revoke the current authorization and clear the session. If remote revocation cannot be confirmed, review connected apps in ChatGPT. The local host identifier and previous client binding are retained for subsequent sign-in. Removing a server binding does not delete history, rules, keys or remote projects. Delete unwanted conversations in the sidebar before removing a binding. Keep backups only in a location suitable for confidential data.
 
 ## Reporting a problem
 

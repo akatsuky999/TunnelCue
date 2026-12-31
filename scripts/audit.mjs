@@ -202,8 +202,8 @@ async function entries(file) {
 }
 async function verifyRelease() {
   const runtime = JSON.parse(await fs.readFile('source/runtime.json', 'utf8'));
-  const main = 'TunnelCodex-' + version + '.vsix';
-  const remote = 'TunnelCodex-Executor-' + version + '.vsix';
+  const main = 'TunnelCue-' + version + '.vsix';
+  const remote = 'TunnelCue-Executor-' + version + '.vsix';
   assert.deepEqual((await fs.readdir('dist')).sort(), ['SHA256SUMS', main, remote].sort());
   const sums = [];
   const remoteHash = hash(await fs.readFile('dist/' + remote));

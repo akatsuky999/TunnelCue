@@ -98,7 +98,7 @@ async function inspect(v, root, signal) {
     if (signal.aborted) throw signal.reason;
     if (String(error?.message).includes(command)) {
       const missing = new Error(
-        '未发现 TunnelCodex Executor。请安装到当前 Tunnel；若刚安装，请重载窗口再试。',
+        '未发现 TunnelCue Executor。请安装到当前 Tunnel；若刚安装，请重载窗口再试。',
       );
       missing.code = 'MISSING_EXECUTOR';
       throw missing;
@@ -115,11 +115,11 @@ async function install(v, ctx, root, signal) {
   const manifest = JSON.parse(await fs.readFile(path.join(bundle, 'executor.json'), 'utf8'));
   ok(
     manifest.version === version && manifest.id === 'tunnelcodex.tunnelcodex-executor',
-    '安装包版本不一致。请重新安装 TunnelCodex。',
+    '安装包版本不一致。请重新安装 TunnelCue。',
   );
   const tmp = await fs.mkdtemp('/private/tmp/tcx-install-');
   try {
-    const to = path.join(tmp, 'TunnelCodex-Executor-' + version + '.vsix');
+    const to = path.join(tmp, 'TunnelCue-Executor-' + version + '.vsix');
     await fs.copyFile(path.join(bundle, 'executor.payload'), to, fs.constants.COPYFILE_EXCL);
     await fs.chmod(to, 0o600);
     const hash = createHash('sha256');

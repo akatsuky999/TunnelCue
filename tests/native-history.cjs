@@ -103,6 +103,8 @@ function previewCheckpoint(snap) {
   const header = JSON.parse(raw.subarray(0, split).toString());
   assert.equal(header.payload.cli_version, snap.pin);
   const pin = '0.179.0-alpha.5.1';
+  assert.equal(header.payload.originator, 'TunnelCue');
+  header.payload.originator = 'TunnelCodex';
   header.payload.cli_version = pin;
   const data = Buffer.concat([Buffer.from(JSON.stringify(header)), raw.subarray(split)]);
   return {
@@ -246,7 +248,7 @@ endpoint.listen(0, '127.0.0.1', async () => {
     assert.equal(agent.profiles.get(agent.thread).window, 512000);
     await ask('Continuing');
     assert.equal((await agent.snapshot()).pin, legacy.pin);
-    console.log('PASS: preview writer history resumed under', snap.pin);
+    console.log('PASS: pre-rename native history resumed under', snap.pin);
     assert.equal(requests.length, 3);
     const resumed = requests[2].input;
     assert(JSON.stringify(resumed).includes(png));

@@ -1,9 +1,9 @@
-TunnelCodex
-Copyright 2026 TunnelCodex contributors
+TunnelCue
+Copyright 2026 TunnelCue contributors
 
 Marked 18.4.2 is distributed under the MIT license. See marked.LICENSE.txt.
 jose 6.3.1 is distributed under the MIT license. See vendor/jose/LICENSE.md.
-The bundled TunnelCodex Executor VSIX includes the Linux executables,
+The bundled TunnelCue Executor VSIX includes the Linux executables,
 licenses and notices identified in THIRD_PARTY_NOTICES.md.
 The macOS Codex CLI is supplied separately by the user.
 

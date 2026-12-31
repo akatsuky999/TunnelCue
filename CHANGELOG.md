@@ -1,8 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- Rename the project, extension UI and new sign-in registrations to TunnelCue.
+- Keep the existing extension IDs, server bindings and encrypted conversations compatible with v0.1.0.
+
 ## 0.1.0
 
-First public release of TunnelCodex.
+First public release under the name TunnelCodex.
 
 - Bind one trusted VS Code Remote Tunnels project at a time. Manage saved bindings and open another project in a new window.
 - Run the official Codex app-server on macOS. Keep ChatGPT sign-in and OpenAI requests on the Mac, with command and file execution on Linux.

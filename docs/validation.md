@@ -1,8 +1,14 @@
-# Validation record · 0.1.0
+# Validation record · v0.1.0
+
+The release results below describe v0.1.0, distributed as TunnelCodex. The name change to TunnelCue on `main` has not been published as a new release.
 
 Validation used isolated environments. No production Tunnel, ChatGPT account, original project data, remote jobs or pre-existing conversation histories were used for these tests.
 
-## Results
+## TunnelCue compatibility check
+
+The renamed source passed 249 tests, including restoration of a synthetic checkpoint with the former client name and rejection of lookalike names. The official Mac CLI resumed the same thread using a local model fixture. Browser checks and installation tests in empty VS Code profiles also passed. Both extension IDs and the Linux transport protocol are unchanged.
+
+## Results for v0.1.0
 
 | Scope | What was exercised | Result |
 | --- | --- | --- |

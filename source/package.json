@@ -2,7 +2,7 @@
   "name": "tunnelcodex",
   "publisher": "tunnelcodex",
   "version": "0.1.0",
-  "displayName": "TunnelCodex",
+  "displayName": "TunnelCue",
   "description": "Use the Codex agent on macOS to work on a Linux host over VS Code Remote Tunnels. No SSH required.",
   "engines": {
     "vscode": "^1.150.0"
@@ -43,7 +43,7 @@
       "secondarySidebar": [
         {
           "id": "tunnelCodexSidebar",
-          "title": "TunnelCodex",
+          "title": "TunnelCue",
           "icon": "tunnel.svg",
           "when": "tunnelCodex.available"
         }
@@ -54,7 +54,7 @@
         {
           "type": "webview",
           "id": "tunnelCodex.chat",
-          "name": "TunnelCodex",
+          "name": "TunnelCue",
           "when": "tunnelCodex.available"
         }
       ]
@@ -63,82 +63,82 @@
       {
         "command": "tunnelCodex.start",
         "title": "Open Project Chat",
-        "category": "TunnelCodex"
+        "category": "TunnelCue"
       },
       {
         "command": "tunnelCodex.stop",
         "title": "Disconnect Project",
-        "category": "TunnelCodex"
+        "category": "TunnelCue"
       },
       {
         "command": "tunnelCodex.diagnostics",
         "title": "Run Isolated Check",
-        "category": "TunnelCodex"
+        "category": "TunnelCue"
       },
       {
         "command": "tunnelCodex.attachFile",
-        "title": "添加文件到 TunnelCodex",
-        "category": "TunnelCodex"
+        "title": "添加文件到 TunnelCue",
+        "category": "TunnelCue"
       },
       {
         "command": "tunnelCodex.attachSelection",
-        "title": "将选区或当前文件添加到 TunnelCodex",
-        "category": "TunnelCodex"
+        "title": "将选区或当前文件添加到 TunnelCue",
+        "category": "TunnelCue"
       },
       {
         "command": "tunnelCodex.connect",
         "title": "Connect Current Workspace",
-        "category": "TunnelCodex"
+        "category": "TunnelCue"
       },
       {
         "command": "tunnelCodex.login",
         "title": "使用 ChatGPT 登录",
-        "category": "TunnelCodex"
+        "category": "TunnelCue"
       },
       {
         "command": "tunnelCodex.logout",
         "title": "退出本插件授权",
-        "category": "TunnelCodex"
+        "category": "TunnelCue"
       },
       {
         "command": "tunnelCodex.usage",
         "title": "查看用量",
-        "category": "TunnelCodex"
+        "category": "TunnelCue"
       },
       {
         "command": "tunnelCodex.checkPlan",
         "title": "核对点数限制",
-        "category": "TunnelCodex"
+        "category": "TunnelCue"
       },
       {
         "command": "tunnelCodex.newChat",
         "title": "新建对话",
-        "category": "TunnelCodex"
+        "category": "TunnelCue"
       },
       {
         "command": "tunnelCodex.history",
         "title": "查看历史对话",
-        "category": "TunnelCodex"
+        "category": "TunnelCue"
       },
       {
         "command": "tunnelCodex.setup",
         "title": "配置当前 Tunnel / Set Up This Tunnel",
-        "category": "TunnelCodex"
+        "category": "TunnelCue"
       },
       {
         "command": "tunnelCodex.servers",
         "title": "管理服务器 / Manage Servers",
-        "category": "TunnelCodex"
+        "category": "TunnelCue"
       },
       {
         "command": "tunnelCodex.check",
         "title": "检查连接 / Check Connection",
-        "category": "TunnelCodex"
+        "category": "TunnelCue"
       },
       {
         "command": "tunnelCodex.installExecutor",
         "title": "安装远端执行器 / Install Remote Executor",
-        "category": "TunnelCodex"
+        "category": "TunnelCue"
       }
     ],
     "menus": {

@@ -109,3 +109,26 @@ test('native export and restore refuse symlinks', async (t) => {
   await fs.symlink(params.home, next + '/sessions');
   await assert.rejects(restore(next, saved, params.hasCredential));
 });
+
+test('pre-rename checkpoints retain the original bytes and the same thread', async (t) => {
+  assert.equal(NAME, 'TunnelCue');
+  const { rec, turn, file, params, next } = await sample(t);
+  const data = rec.replace(NAME, 'TunnelCodex') + end(turn);
+  await fs.writeFile(file, data);
+  const saved = await capture(params);
+  const restored = await restore(next, saved, params.hasCredential);
+  assert.equal(await fs.readFile(restored, 'utf8'), data);
+  assert.equal(saved.thread, params.thread);
+});
+test('the name transition rejects lookalikes and an unrelated provider', async (t) => {
+  const { rec, turn, file, params } = await sample(t);
+  for (const bad of [
+    rec.replace(NAME, 'tunnelcue'),
+    rec.replace(NAME, 'TunnelCodex-staging'),
+    rec.replace(NAME, 'TunnelCue Executor'),
+    rec.replace(NAME, 'TunnelCodex').replace(PROVIDER, 'other'),
+  ]) {
+    await fs.writeFile(file, bad + end(turn));
+    await assert.rejects(capture(params), /校验/);
+  }
+});

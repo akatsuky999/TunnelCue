@@ -26,7 +26,7 @@ const hostID = 'tunnelcodex.tunnelcodex',
 const sum = (file) => createHash('sha256').update(fs.readFileSync(file)).digest('hex');
 async function testInstall() {
   const location = path.resolve(__dirname, '../dist');
-  const main = path.join(location, 'TunnelCodex-' + version + '.vsix');
+  const main = path.join(location, 'TunnelCue-' + version + '.vsix');
   const list = (target) =>
     cli(target, ['--list-extensions', '--show-versions']).trim().split('\n').filter(Boolean);
   assert.deepEqual(list('mac'), []);
@@ -34,9 +34,14 @@ async function testInstall() {
   cli('mac', ['--install-extension', main, '--do-not-sync']);
   assert.deepEqual(list('mac'), [hostID + '@' + version]);
   const folder = path.join(dir, 'mac', 'extensions', hostID + '-' + version);
-  assert.deepEqual(require(path.join(folder, 'package.json')).extensionKind, ['ui']);
+  const manifest = require(path.join(folder, 'package.json'));
+  assert.deepEqual(manifest.extensionKind, ['ui']);
+  assert.equal(manifest.displayName, 'TunnelCue');
+  assert.equal(require(path.join(folder, 'oauth.js')).NAME, manifest.displayName);
   const html = require(path.join(folder, 'view.js')).html();
   assert(html.includes('id="setupScreen"') && html.includes('Continue with ChatGPT'));
+  assert(html.includes('<title>TunnelCue</title>'));
+  assert(!html.includes('TunnelCodex'));
   assert.equal(
     typeof (await import(path.join(folder, 'vendor/jose/dist/webapi/index.js'))).jwtVerify,
     'function',
@@ -47,7 +52,7 @@ async function testInstall() {
     assert.equal(name, 'workbench.extensions.installExtension');
     assert.equal(
       sum(uri.fsPath),
-      sum(path.join(location, 'TunnelCodex-Executor-' + version + '.vsix')),
+      sum(path.join(location, 'TunnelCue-Executor-' + version + '.vsix')),
     );
     assert.deepEqual(list('linux-layout'), []);
     cli('linux-layout', ['--install-extension', uri.fsPath, '--do-not-sync']);
@@ -62,7 +67,9 @@ async function testInstall() {
   );
   assert.equal(installed, 1);
   const remote = path.join(dir, 'linux-layout', 'extensions', execID + '-' + version);
-  assert.deepEqual(require(path.join(remote, 'package.json')).extensionKind, ['workspace']);
+  const companion = require(path.join(remote, 'package.json'));
+  assert.deepEqual(companion.extensionKind, ['workspace']);
+  assert.equal(companion.displayName, 'TunnelCue Executor');
   const runtime = require(path.join(remote, 'runtime.json'));
   for (const arch of ['x64', 'arm64']) {
     const base = path.join(remote, 'bin', arch);

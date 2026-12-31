@@ -887,7 +887,7 @@ function moreMenu() {
           await navigator.clipboard.writeText(
             state.items
               .filter((i) => ['user', 'assistant'].includes(i.kind))
-              .map((i) => (i.kind === 'user' ? '我' : 'TunnelCodex') + '\n' + i.text)
+              .map((i) => (i.kind === 'user' ? '我' : 'TunnelCue') + '\n' + i.text)
               .join('\n\n'),
           );
           notice('已复制对话');
@@ -902,7 +902,7 @@ function moreMenu() {
     ['当前工作区', () => projectMenu($('thread')), 'folder'],
     '-',
     offline() || deferredThread()
-      ? ['连接 TunnelCodex', () => post('connect'), 'laptop', false, busy()]
+      ? ['连接 TunnelCue', () => post('connect'), 'laptop', false, busy()]
       : ['断开当前对话', disconnect, 'logout', false, busy()],
   ]);
 }
@@ -1281,7 +1281,7 @@ function render(s, keep = 0) {
             ? '连接中…'
             : s.plan === 'pending'
               ? '确认套餐用量'
-              : 'TunnelCodex',
+              : 'TunnelCue',
   );
   const extra = startupError ? s.items.at(-1)?.text : '';
   show('help', !!extra);
@@ -1459,7 +1459,7 @@ function renderSetup(s) {
         ? '安装 Mac 版 Codex'
         : setup.missing
           ? '安装远端执行器'
-          : 'TunnelCodex',
+          : 'TunnelCue',
   );
   const reason = setup.missing || setup.missingCLI ? '' : setup.issue;
   text('setupError', reason);
@@ -1509,7 +1509,7 @@ $('local').onclick = () =>
     ['管理服务器', () => post('servers'), 'terminal', false, busy()],
     ['ChatGPT 用量', () => post('usage'), 'external'],
     '-',
-    'TunnelCodex ' + state.version,
+    'TunnelCue ' + state.version,
   ]);
 $('projectBtn').onclick = () => projectMenu($('projectBtn'));
 $('thread').onclick = $('back').onclick = () => openHistory(!historyOpen);

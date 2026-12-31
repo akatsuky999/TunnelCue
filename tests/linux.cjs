@@ -13,7 +13,7 @@ async function fixture(dir) {
     dir = path.resolve(process.env.TC_TEST_UNPACKED);
   } else {
     const pkg = require('../package.json');
-    const file = path.join(__dirname, '../dist/TunnelCodex-Executor-' + pkg.version + '.vsix');
+    const file = path.join(__dirname, '../dist/TunnelCue-Executor-' + pkg.version + '.vsix');
     execFileSync('unzip', ['-q', file, 'extension/*', '-d', dir]);
     dir = path.join(dir, 'extension');
   }
@@ -60,6 +60,7 @@ async function fixture(dir) {
   assert.equal(peer.host, os.hostname());
   return {
     wire,
+    version: require(path.join(dir, 'package.json')).version,
     root,
     command,
     peer,
@@ -72,7 +73,7 @@ async function fixture(dir) {
   };
 }
 
-async function standalone({ wire, root, command, peer, workspace, onChange }) {
+async function standalone({ wire, root, command, peer, workspace, onChange, version }) {
   const { id } = await command({ op: 'hello' });
   const file = '/tmp/tcx1-' + id;
   const key = fs.readFileSync(file);
@@ -115,7 +116,7 @@ async function standalone({ wire, root, command, peer, workspace, onChange }) {
     }
     throw Error('Missing receipt for ' + method);
   }
-  const init = await call('initialize', { clientName: 'TunnelCodex', clientVersion: '0.1.0' });
+  const init = await call('initialize', { clientName: 'TunnelCue', clientVersion: version });
   if (process.env.TC_TEST_TRACE) console.log('protocol', JSON.stringify(init).slice(0, 620));
   await call('initialized', {}, true);
   const env = await call('environment/info', {});

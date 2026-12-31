@@ -1,8 +1,10 @@
 # 常见问题与排查
 
-## 找不到 TunnelCodex
+## 找不到 TunnelCue
 
-在 Mac 桌面版 VS Code 的扩展页确认 **TunnelCodex** 位于本地。用 Remote Tunnels 打开一个可信文件夹，在命令面板搜索 `TunnelCodex`，执行 **Open Project Chat**。普通本地目录、SSH、WSL、多根工作区和未受信任的目录不会启用远端会话。仅在确实信任代码和服务器时授予工作区信任。
+如果安装的是 GitHub Releases 中的 v0.1.0，请在侧栏或命令面板搜索 **TunnelCodex**。
+
+在 Mac 桌面版 VS Code 的扩展页确认 **TunnelCue** 位于本地。用 Remote Tunnels 打开一个可信文件夹，在命令面板搜索 `TunnelCue`，执行 **Open Project Chat**。普通本地目录、SSH、WSL、多根工作区和未受信任的目录不会启用远端会话。仅在确实信任代码和服务器时授予工作区信任。
 
 ## 第一次连接
 

@@ -70,7 +70,7 @@ function verified(r, target) {
 function init(rpc) {
   return rpc
     .rpc('initialize', {
-      clientInfo: { name: NAME, title: 'TunnelCodex', version },
+      clientInfo: { name: NAME, title: NAME, version },
       capabilities: { experimentalApi: true },
     })
     .then(() => rpc.send({ method: 'initialized' }));

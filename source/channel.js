@@ -160,7 +160,7 @@ class Channel {
     const init = {
       id: 1,
       method: 'initialize',
-      params: { clientName: 'TunnelCodex', clientVersion: require('./policy').version },
+      params: { clientName: 'TunnelCue', clientVersion: require('./policy').version },
     };
     await this.push(Buffer.from(JSON.stringify(init) + '\n'));
     const parts = [];
@@ -263,7 +263,7 @@ class Channel {
                 code: -32600,
                 message: conflict
                   ? 'Another conversation is changing this workspace. Wait for it to finish. Do not retry automatically.'
-                  : 'Operation declined by TunnelCodex workspace. Do not retry.',
+                  : 'Operation declined by TunnelCue workspace. Do not retry.',
               },
             }) + '\n',
           );
