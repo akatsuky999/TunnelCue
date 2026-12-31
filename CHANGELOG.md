@@ -1,14 +1,10 @@
 # Changelog
 
-## Unreleased
-
-- Rename the project, extension UI and new sign-in registrations to TunnelCue.
-- Keep the existing extension IDs, server bindings and encrypted conversations compatible with v0.1.0.
-
 ## 0.1.0
 
-First public release under the name TunnelCodex.
+TunnelCue is the new name for this release. The v0.1.0 tag and installers were updated in place. Use the current `SHA256SUMS` to verify downloads.
 
+- Preserve the existing extension IDs, server bindings and encrypted conversations.
 - Bind one trusted VS Code Remote Tunnels project at a time. Manage saved bindings and open another project in a new window.
 - Run the official Codex app-server on macOS. Keep ChatGPT sign-in and OpenAI requests on the Mac, with command and file execution on Linux.
 - Bundle verified Linux x86-64 and ARM64 executors with their matching Bubblewrap helpers, installation support and a separate fallback VSIX.

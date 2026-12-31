@@ -1,18 +1,18 @@
 # Validation record · v0.1.0
 
-The release results below describe v0.1.0, distributed as TunnelCodex. The name change to TunnelCue on `main` has not been published as a new release.
+TunnelCue v0.1.0 was repackaged after the name change. Use the checksums attached to the current release.
 
 Validation used isolated environments. No production Tunnel, ChatGPT account, original project data, remote jobs or pre-existing conversation histories were used for these tests.
 
 ## TunnelCue compatibility check
 
-The renamed source passed 249 tests, including restoration of a synthetic checkpoint with the former client name and rejection of lookalike names. The official Mac CLI resumed the same thread using a local model fixture. Browser checks and installation tests in empty VS Code profiles also passed. Both extension IDs and the Linux transport protocol are unchanged.
+The renamed source passed 249 tests, including restoration of a synthetic checkpoint with the former client name and rejection of lookalike names. The official Mac CLI resumed the same thread using a local model fixture. Browser checks and installation tests in empty VS Code profiles also passed. In separate temporary VS Code profiles, installing the renamed VSIX files over the earlier v0.1.0 packages updated both display names without a forced install. Both extension IDs and the Linux transport protocol are unchanged.
 
 ## Results for v0.1.0
 
 | Scope | What was exercised | Result |
 | --- | --- | --- |
-| Node tests | 247 tests covering trust, bindings, approval receipts, malformed messages, OAuth, token rotation, identity changes, streams, queues, storage, recovery, concurrent sessions and context changes | 247 passed, zero skipped |
+| Node tests | 249 tests covering trust, bindings, approval receipts, malformed messages, OAuth, token rotation, identity changes, streams, queues, storage, recovery, concurrent sessions and context changes | 249 passed, zero skipped |
 | Browser and UI | Setup, account states, reconnection, keyboard focus, nested settings, seven layout sizes, font scaling, light, dark and high contrast themes, approvals, Markdown and live output | Passed |
 | Long history | 121 turns, older/newer/latest navigation, retry control and preservation of a draft | Passed, at most 36 user turns rendered at a time |
 | Concurrent output | Four synthetic streams, 128 MiB offered, subscriber switches and a delayed consumer | Passed, no updates attributed to a different conversation |
@@ -29,7 +29,7 @@ The Mac host used Apple Silicon, Node.js 24.15.0 and npm 11.12.1. The temporary 
 
 The current build passed the Mac and browser suites again, including a draft edit while a connection check blocks sending. The source and both VSIX contents were checked for comments. Copyright notices remain in the accompanying notices and licenses. Babel syntax comparisons and a Clang token comparison verified the comment removal pass.
 
-The Linux guest results above were collected for the preceding 0.1.0 review build. The current revision retained the four executable digests and the Linux runtime logic. The Linux guest tests were not repeated for the sidebar changes.
+The Linux guest results above were collected for the preceding 0.1.0 review build. The current revision retained the four executable digests and the Linux runtime logic. The Linux guest tests were not repeated for the sidebar or naming changes.
 
 ## Boundaries of these results
 

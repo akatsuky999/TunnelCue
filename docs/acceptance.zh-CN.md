@@ -1,17 +1,17 @@
 # TunnelCue 本地验收
 
-以下步骤适用于[从源码构建](../CONTRIBUTING.md)的 TunnelCue。GitHub Releases 中的 v0.1.0 保留旧名 TunnelCodex，安装包和界面名称均以旧版为准。
+以下步骤适用于 GitHub Releases 提供的 TunnelCue v0.1.0 或[从源码构建](../CONTRIBUTING.md)的安装包。
 
 ## 先检查文件
 
-构建完成后，在项目根目录执行以下命令。两项均应显示 `OK`。
+将两个安装包和同一批次的 `SHA256SUMS` 放在同一目录，在该目录执行以下命令。两项均应显示 `OK`。
 
 ```sh
-(cd dist && shasum -a 256 -c SHA256SUMS)
+shasum -a 256 -c SHA256SUMS
 ```
 
-- `dist/TunnelCue-0.1.0.vsix` 是在 Mac 上安装的主包，已包含远端包。
-- `dist/TunnelCue-Executor-0.1.0.vsix` 是自动安装受限时的备用包。不要将它当成 Mac 主插件。
+- `TunnelCue-0.1.0.vsix` 是在 Mac 上安装的主包，已包含远端包。
+- `TunnelCue-Executor-0.1.0.vsix` 是自动安装受限时的备用包。不要将它当成 Mac 主插件。
 - 只需审阅源码和界面时，无需连接服务器或登录 ChatGPT。见 [安装说明与示意图](../README.zh-CN.md)。
 
 ## 侧栏预览

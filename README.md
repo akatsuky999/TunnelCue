@@ -11,8 +11,6 @@ Your Mac handles ChatGPT sign-in and sends model requests to OpenAI. The Linux s
 
 ## Quick start
 
-The v0.1.0 release still uses the name **TunnelCodex**. Builds from this branch use **TunnelCue**.
-
 You’ll need VS Code 1.150+ on macOS, a ChatGPT account that supports app authorization, and a working tunnel to Linux (x86-64 or ARM64).
 
 <details>
@@ -27,7 +25,7 @@ npm run package
 
 </details>
 
-1. Install the official [Codex extension](https://marketplace.visualstudio.com/items?itemName=openai.chatgpt) on your Mac. Download `TunnelCodex-0.1.0.vsix` from **Releases** and choose **Extensions → … → Install from VSIX…**.
+1. Install the official [Codex extension](https://marketplace.visualstudio.com/items?itemName=openai.chatgpt) on your Mac. Download `TunnelCue-0.1.0.vsix` from **Releases** and choose **Extensions → … → Install from VSIX…**.
 
 2. Open one trusted project folder through the tunnel. Select **连接项目** (Connect) in the extension sidebar. If prompted, select **安装到当前 Tunnel** to install the bundled executor.
 

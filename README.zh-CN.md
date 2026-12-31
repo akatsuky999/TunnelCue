@@ -11,8 +11,6 @@ ChatGPT 登录和模型请求都由 Mac 处理。Linux 服务器无需访问 Ope
 
 ## 快速开始
 
-已发布的 v0.1.0 安装包和侧栏仍叫 **TunnelCodex**。从当前源码构建的版本显示为 **TunnelCue**。
-
 需要 Mac 版 VS Code 1.150+、支持应用授权的 ChatGPT 账号，以及可通过 Tunnel 连接的 Linux 服务器（x86-64 或 ARM64）。
 
 <details>
@@ -27,7 +25,7 @@ npm run package
 
 </details>
 
-1. 在 Mac 上安装官方 [Codex 扩展](https://marketplace.visualstudio.com/items?itemName=openai.chatgpt)。从 **Releases** 下载 `TunnelCodex-0.1.0.vsix`，通过 **扩展 → … → 从 VSIX 安装…** 安装。
+1. 在 Mac 上安装官方 [Codex 扩展](https://marketplace.visualstudio.com/items?itemName=openai.chatgpt)。从 **Releases** 下载 `TunnelCue-0.1.0.vsix`，通过 **扩展 → … → 从 VSIX 安装…** 安装。
 
 2. 通过 Tunnel 打开一个可信的项目文件夹，在插件侧栏点 **连接项目**。如果提示安装执行器，选 **安装到当前 Tunnel**。
 
